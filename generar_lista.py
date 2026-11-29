@@ -45,38 +45,55 @@ def descargar_lista():
 
 
 # ==========================================
-# LIMPIAR TODOS LOS SÍMBOLOS DE GROUP-TITLE
+# IDENTIFICAR SÍMBOLOS Y SIGNOS
+# ==========================================
+
+def es_simbolo_o_signo(caracter):
+    categoria = unicodedata.category(caracter)
+
+    return (
+        categoria.startswith("S")  # Símbolos y emojis
+        or categoria.startswith("P")  # Puntuación
+        or categoria.startswith("C")  # Caracteres de formato/control
+    )
+
+
+# ==========================================
+# LIMPIAR GROUP-TITLE
 # ==========================================
 
 def limpiar_group_title(contenido):
-    print("Limpiando group-title...")
+    print("Limpiando nombres de grupos...")
 
     cambios = 0
 
     def limpiar(match):
         nonlocal cambios
 
-        valor = match.group(2)
-        original = valor
+        nombre_original = match.group(2)
+        nombre = nombre_original
 
-        while valor:
-            caracter = valor[0]
-            categoria = unicodedata.category(caracter)
+        # Eliminar símbolos y espacios del principio
+        while nombre and (
+            nombre[0].isspace()
+            or es_simbolo_o_signo(nombre[0])
+        ):
+            nombre = nombre[1:]
 
-            if (
-                categoria.startswith("S")
-                or categoria.startswith("P")
-                or categoria.startswith("C")
-                or caracter.isspace()
-            ):
-                valor = valor[1:]
-            else:
-                break
+        # Eliminar símbolos y espacios del final
+        while nombre and (
+            nombre[-1].isspace()
+            or es_simbolo_o_signo(nombre[-1])
+        ):
+            nombre = nombre[:-1]
 
-        if valor != original:
+        # Eliminar espacios sobrantes de ambos extremos
+        nombre = nombre.strip()
+
+        if nombre != nombre_original:
             cambios += 1
 
-        return match.group(1) + valor + '"'
+        return match.group(1) + nombre + '"'
 
     contenido = re.sub(
         r'(?i)(group-title\s*=\s*")([^"]*)"',
