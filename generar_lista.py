@@ -3,7 +3,6 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 import re
 import sys
-import unicodedata
 
 
 # ==========================================
@@ -45,21 +44,7 @@ def descargar_lista():
 
 
 # ==========================================
-# IDENTIFICAR SÍMBOLOS Y SIGNOS
-# ==========================================
-
-def es_simbolo_o_signo(caracter):
-    categoria = unicodedata.category(caracter)
-
-    return (
-        categoria.startswith("S")  # Símbolos y emojis
-        or categoria.startswith("P")  # Puntuación
-        or categoria.startswith("C")  # Caracteres de formato/control
-    )
-
-
-# ==========================================
-# LIMPIAR GROUP-TITLE
+# LIMPIAR NOMBRES DE GROUP-TITLE
 # ==========================================
 
 def limpiar_group_title(contenido):
@@ -71,23 +56,26 @@ def limpiar_group_title(contenido):
         nonlocal cambios
 
         nombre_original = match.group(2)
-        nombre = nombre_original
 
-        # Eliminar símbolos y espacios del principio
-        while nombre and (
-            nombre[0].isspace()
-            or es_simbolo_o_signo(nombre[0])
-        ):
-            nombre = nombre[1:]
+        # Eliminar caracteres iniciales que no sean
+        # letras ni números (incluye espacios Unicode).
+        nombre = re.sub(
+            r'^[^\w]*',
+            '',
+            nombre_original,
+            flags=re.UNICODE
+        )
 
-        # Eliminar símbolos y espacios del final
-        while nombre and (
-            nombre[-1].isspace()
-            or es_simbolo_o_signo(nombre[-1])
-        ):
-            nombre = nombre[:-1]
+        # Eliminar caracteres finales que no sean
+        # letras ni números.
+        nombre = re.sub(
+            r'[^\w]*$',
+            '',
+            nombre,
+            flags=re.UNICODE
+        )
 
-        # Eliminar espacios sobrantes de ambos extremos
+        # Eliminar espacios sobrantes.
         nombre = nombre.strip()
 
         if nombre != nombre_original:
