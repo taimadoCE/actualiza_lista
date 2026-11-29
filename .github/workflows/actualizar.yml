@@ -27,7 +27,7 @@ jobs:
         shell: bash
         env:
           #LIST_URL: "https://ipfs.bytokyo.dpdns.org/k51qzi5uqu5dh5qej4b9wlcr5i6vhc7rcfkekhrxqek5c9lk6gdaiik820fecs/hashes.m3u"
-          LIST_URL: "https://ipfs.bytokyo.dpdns.org/k51qzi5uqu5dh5qej4b9wlcr5i6vhc7rcfkekhrxqek5c9lk6gdaiik820fecs/hashes.m3u"          
+          LIST_URL: "https://raw.githubusercontent.com/diegofornite1983-lgtm/Mi-lista-/refs/heads/main/lista-amigos"          
         run: |
           set -euo pipefail
 
