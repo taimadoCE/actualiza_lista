@@ -1,46 +1,40 @@
-# 📺 Actualiza lista M3U
+# Actualiza lista M3U
 
-Repositorio que **descarga, limpia y republica automáticamente** una lista M3U (canales Acestream) alojada en otro repositorio de GitHub. Un workflow de GitHub Actions lo ejecuta cada hora y solo hace commit cuando la lista resultante ha cambiado.
+Descarga una lista M3U de otro repositorio, la limpia y la guarda como `lista_origen.m3u`. Un workflow de GitHub Actions lo hace automáticamente cada hora.
 
----
+## Archivos
 
-## Índice
+### `generar_lista.py`
 
-1. [Descripción general](#descripción-general)
-2. [Características](#características)
-3. [Estructura del repositorio](#estructura-del-repositorio)
-4. [Cómo funciona el script](#cómo-funciona-el-script)
-5. [Ejemplos de transformación](#ejemplos-de-transformación)
-6. [Automatización con GitHub Actions](#automatización-con-github-actions)
-7. [Instalación y uso local](#instalación-y-uso-local)
-8. [Configuración](#configuración)
-9. [Uso de la lista generada](#uso-de-la-lista-generada)
-10. [Solución de problemas](#solución-de-problemas)
-11. [Limitaciones y notas](#limitaciones-y-notas)
-12. [Aviso legal](#aviso-legal)
+Script en Python 3 (sin dependencias externas) que:
 
----
+1. Descarga la lista original desde la URL definida en `URL_ORIGEN`.
+2. Comprueba que el contenido empiece por `#EXTM3U`. Si no, termina con error.
+3. Limpia los `group-title`: quita los símbolos, emojis y espacios del principio y del final.
+4. Limpia los nombres de canal (el texto tras la coma en `#EXTINF`): quita los símbolos y espacios del principio.
+5. Elimina las líneas `EXTGRP` / `#EXTGRP`.
+6. Guarda el resultado en `lista_origen.m3u`.
 
-## Descripción general
+### `.github/workflows/actualizar-lista.yml`
 
-La lista de origen contiene nombres de grupos y de canales con emojis, símbolos y adornos al principio o al final. Eso desordena la lista en muchos reproductores y la hace difícil de ordenar o buscar.
+Workflow "Actualizar lista M3U" que:
 
-Este proyecto:
+- Se ejecuta cada hora, en el minuto 3 (hora UTC), o a mano desde la pestaña *Actions*.
+- Ejecuta `generar_lista.py`.
+- Si `lista_origen.m3u` ha cambiado, hace commit y push con el usuario `github-actions[bot]`. Si no ha cambiado, no hace nada.
+- Usa el permiso `contents: write` y evita ejecuciones simultáneas con un grupo de concurrencia.
 
-- Descarga la lista original.
-- La valida y la normaliza.
-- La guarda como `lista_origen.m3u` en este repositorio.
-- Repite el proceso cada hora sin intervención manual.
+### `lista_origen.m3u`
 
-## Características
+Lista resultante. La genera y actualiza el workflow automáticamente.
 
-- ✅ Sin dependencias externas: solo biblioteca estándar de Python 3.
-- ✅ Validación del contenido descargado (debe empezar por `#EXTM3U`).
-- ✅ Limpieza de `group-title`, de nombres de canal y de líneas `EXTGRP`.
-- ✅ Contadores de cambios en la salida del script.
-- ✅ Commit automático solo si hay cambios reales.
-- ✅ Ejecución manual disponible desde la pestaña *Actions*.
-- ✅ Control de concurrencia para evitar ejecuciones solapadas.
-- ✅ Código de salida distinto de 0 ante cualquier error, para que el workflow falle visiblemente.
+## Uso local
 
-## Estructura del repositorio
+```bash
+python generar_lista.py
+```
+
+## Configuración
+
+- Cambia la lista de origen editando `URL_ORIGEN` en `generar_lista.py`.
+- Cambia la frecuencia editando la línea `cron` de `actualizar-lista.yml`.
