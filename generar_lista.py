@@ -58,7 +58,7 @@ def limpiar_group_title(contenido):
         nombre_original = match.group(2)
 
         # Eliminar caracteres iniciales que no sean
-        # letras ni números (incluye espacios Unicode).
+        # letras ni números.
         nombre = re.sub(
             r'^[^\w]*',
             '',
@@ -75,7 +75,6 @@ def limpiar_group_title(contenido):
             flags=re.UNICODE
         )
 
-        # Eliminar espacios sobrantes.
         nombre = nombre.strip()
 
         if nombre != nombre_original:
@@ -90,6 +89,51 @@ def limpiar_group_title(contenido):
     )
 
     print(f"Group-title modificados: {cambios}")
+
+    return contenido
+
+
+# ==========================================
+# LIMPIAR NOMBRES DE LOS CANALES
+# ==========================================
+
+def limpiar_nombres_canales(contenido):
+    print("Limpiando nombres de canales...")
+
+    cambios = 0
+
+    def limpiar(match):
+        nonlocal cambios
+
+        # Separar la información EXTINF del nombre del canal.
+        prefijo = match.group(1)
+        nombre_original = match.group(2)
+
+        # Eliminar símbolos, emojis, puntuación y espacios
+        # que aparezcan al principio del nombre.
+        nombre = re.sub(
+            r'^[^\w]*',
+            '',
+            nombre_original,
+            flags=re.UNICODE
+        )
+
+        nombre = nombre.lstrip()
+
+        if nombre != nombre_original:
+            cambios += 1
+
+        return prefijo + nombre
+
+    # El nombre del canal es el texto que aparece después
+    # de la última coma de la línea EXTINF.
+    contenido = re.sub(
+        r'(?m)^(#EXTINF:[^\r\n]*,)([^\r\n]*)',
+        limpiar,
+        contenido
+    )
+
+    print(f"Nombres de canales modificados: {cambios}")
 
     return contenido
 
@@ -117,6 +161,8 @@ def main():
         contenido = descargar_lista()
 
         contenido = limpiar_group_title(contenido)
+
+        contenido = limpiar_nombres_canales(contenido)
 
         guardar_lista(contenido)
 
