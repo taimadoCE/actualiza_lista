@@ -1,134 +1,82 @@
-# Actualización automática de lista M3U
+📺 Generador automático de lista M3U
+Este repositorio contiene un sistema automatizado que descarga una lista M3U desde un repositorio externo de GitHub, realiza varias tareas de limpieza y genera una lista final llamada lista_origen.m3u.
+El proceso se ejecuta automáticamente mediante GitHub Actions, sin necesidad de mantener un ordenador encendido ni ejecutar scripts manualmente.
+🔄 Funcionamiento
+El sistema realiza las siguientes operaciones:
+Descarga la lista M3U original desde su repositorio de origen.
+Limpia los nombres de los grupos (group-title).
+Limpia los nombres de los canales.
+Elimina todas las líneas EXTGRP.
+Genera el archivo final lista_origen.m3u.
+Comprueba si existen cambios respecto a la versión anterior.
+Si hay modificaciones, crea un commit y actualiza el repositorio de GitHub.
+🧹 Limpieza de la lista
+1. Limpieza de nombres de grupos
+Elimina los símbolos, emojis, signos de puntuación y espacios que aparecen al principio y al final de cada group-title.
+Ejemplos:
+AntesDespués⭐ ELCANO ⭐ELCANO🔥 DEPORTES ⚽DEPORTES🏎️ F1 🏎️F1📺 CINECINE💎 PREMIUM 💎PREMIUM
+2. Limpieza de nombres de canales
+Elimina los símbolos, emojis, signos de puntuación y espacios que aparecen antes del nombre de cada canal.
+Ejemplos:
+AntesDespués⭐ MOVISTAR PLUSMOVISTAR PLUS🔥 ANTENA 3ANTENA 3🏎️ F1F1📺 LA 1 HDLA 1 HD
+Se conserva el resto del nombre del canal.
+3. Eliminación de líneas EXTGRP
+Elimina completamente todas las líneas que comiencen por EXTGRP o #EXTGRP, independientemente de si utilizan mayúsculas o minúsculas.
+Ejemplos:
+text
+#EXTGRP:DEPORTES
+EXTGRP:INFANTIL
+#extgrp:CINE
 
-Este repositorio mantiene actualizada automáticamente una lista M3U mediante GitHub Actions.
+Todas estas líneas desaparecen de la lista final.
+⏰ Actualización automática
+La automatización está configurada mediante GitHub Actions con la siguiente expresión cron:
+yaml
+schedule:
+  - cron: '3 * * * *'
 
-El workflow descarga periódicamente una lista M3U desde una URL externa, comprueba que el archivo tenga un formato M3U válido y, si detecta cambios respecto a la versión almacenada en el repositorio, crea un commit y lo publica mediante `git push`.
+Esto significa que el proceso se ejecuta todos los días, a todas las horas, en el minuto 3.
+Horario UTC:
+00:03
+01:03
+02:03
+03:03
+Y así sucesivamente.
+GitHub Actions utiliza UTC, por lo que el horario local en España depende de la época del año.
+También es posible ejecutar el proceso manualmente desde la pestaña Actions, utilizando la opción Run workflow.
+📂 Estructura del repositorio
+text
+repositorio/
+│
+├── .github/
+│   └── workflows/
+│       └── actualizar-lista.yml
+│
+├── generar_lista.py
+│
+├── lista_origen.m3u
+│
+└── README.md
 
-## Funcionamiento
+🛠️ Tecnologías utilizadas
+Python 3: descarga, procesamiento y limpieza de la lista.
+GitHub Actions: automatización de las ejecuciones.
+Git: control de cambios y publicación de la lista resultante.
+No necesita librerías externas de Python. Utiliza exclusivamente módulos incluidos en la biblioteca estándar.
+📄 Archivo generado
+El resultado del procesamiento es:
+lista_origen.m3u
+La lista se actualiza automáticamente cuando se detectan cambios en el contenido procesado.
+🔗 Origen de la lista
+La lista original se descarga desde:
+Mi lista acestream – Repositorio de origen
+⚙️ Ejecución manual
+Para ejecutar el proceso desde un equipo con Python instalado:
+bash
+python generar_lista.py
 
-El workflow realiza los siguientes pasos:
-
-1. Clona el repositorio en el runner de GitHub Actions.
-2. Descarga la lista M3U desde la URL configurada.
-3. Reintenta la descarga hasta tres veces si se produce un error.
-4. Comprueba que el archivo descargado no esté vacío y que contenga la cabecera `#EXTM3U`.
-5. Guarda el resultado en el archivo `lista_origen.m3u`.
-6. Compara el archivo con la versión existente en el repositorio.
-7. Si hay cambios, crea un commit con el mensaje `Actualizar lista M3U` y lo sube a la rama actual.
-
-Si la descarga falla o el archivo no parece una lista M3U válida, el workflow finaliza con error y no modifica el repositorio.
-
-## Ejecuciones
-
-El workflow se ejecuta de dos formas:
-
-- **Automáticamente**, mediante `schedule`.
-- **Manualmente**, mediante `workflow_dispatch`, desde la pestaña **Actions** del repositorio.
-
-La programación configurada es:
-
-```yaml
-cron: '7,37 9-21 * * *'
-```
-
-Esto significa que se ejecuta:
-
-- Todos los días.
-- A los minutos `07` y `37` de cada hora.
-- Entre las 09:00 y las 21:00 **UTC**.
-
-GitHub Actions interpreta las programaciones cron en UTC, por lo que la hora local puede variar según el huso horario. [17][22]
-
-## Archivos implicados
-
-| Archivo | Descripción |
-|---|---|
-| `.github/workflows/actualizar-lista-m3u.yml` | Workflow de GitHub Actions que descarga, valida y actualiza la lista. |
-| `lista_origen.m3u` | Lista M3U descargada y almacenada en el repositorio. |
-
-## Configuración del workflow
-
-El workflow utiliza los siguientes ajustes principales:
-
-```yaml
-permissions:
-  contents: write
-
-concurrency:
-  group: actualizar-lista-m3u-${{ github.ref }}
-  cancel-in-progress: false
-```
-
-- `contents: write`: permite al token de GitHub Actions crear commits y hacer `push` en el repositorio.
-- `concurrency`: evita que se ejecuten varias instancias del workflow al mismo tiempo para la misma rama.
-- `cancel-in-progress: false`: si ya existe una ejecución en curso, las nuevas se ponen en cola en lugar de cancelarla.
-- `timeout-minutes: 25`: limita la duración máxima de cada ejecución.
-
-## Reintentos de descarga
-
-La descarga se realiza con `curl` y hasta tres intentos:
-
-| Intento | Ajustes adicionales |
-|---:|---|
-| 1 | Configuración estándar |
-| 2 | Fuerza IPv4 mediante `--ipv4` |
-| 3 | Fuerza HTTP/1.1 mediante `--http1.1` |
-
-Entre intentos hay una espera de 15 segundos. Cada descarga tiene un tiempo máximo de conexión de 30 segundos y un tiempo total máximo de 180 segundos.
-
-## Validación de la lista
-
-Antes de guardar o publicar la lista, el workflow comprueba que:
-
-- El archivo descargado no esté vacío.
-- El contenido incluya la cabecera `#EXTM3U`.
-- Se pueda contar el número de entradas `#EXTINF`.
-- Se pueda contar el número de declaraciones `#EXTGRP`.
-
-La validación es básica: no analiza las URLs de los canales, no comprueba su disponibilidad ni valida la integridad criptográfica del archivo descargado.
-
-## Permisos necesarios
-
-El workflow necesita permiso de escritura sobre el contenido del repositorio para poder hacer commit y push:
-
-```yaml
-permissions:
-  contents: write
-```
-
-Asegúrate de que la configuración de Actions del repositorio permita que los workflows lean y escriban contenidos, o de que el permiso `contents: write` esté habilitado para este workflow.
-
-## Ejecución manual
-
-Para ejecutar el workflow manualmente:
-
-1. Abre la pestaña **Actions** del repositorio.
-2. Selecciona **Actualizar lista M3U**.
-3. Pulsa **Run workflow**.
-4. Selecciona la rama deseada y confirma la ejecución.
-
-## Posibles fallos
-
-| Mensaje o situación | Causa probable | Solución |
-|---|---|---|
-| `No se pudo descargar la lista tras 3 intentos` | La URL no responde, está caída, bloquea GitHub Actions o hay un problema de red. | Comprobar la URL manualmente y revisar los registros del workflow. |
-| `La respuesta no es una lista M3U válida` | El servidor devolvió HTML, un error, un archivo vacío o contenido no M3U. | Verificar el contenido de la URL y la validez de la lista. |
-| `La lista descargada está vacía` | La descarga produjo un archivo de tamaño cero. | Revisar la disponibilidad de la fuente. |
-| `git push` falla | La rama remota cambió durante la ejecución. | Ejecutar de nuevo el workflow o añadir `git pull --rebase` antes del push. |
-| No se crea commit | El archivo descargado es idéntico al ya almacenado. | Es el comportamiento esperado. |
-
-## Seguridad y limitaciones
-
-Este workflow descarga contenido de una fuente externa y lo publica en el repositorio si cambia. Por ello, la fiabilidad del repositorio depende de la disponibilidad e integridad de esa fuente.
-
-Recomendaciones adicionales:
-
-- Utilizar una fuente de confianza y, si es posible, verificar el contenido mediante un hash conocido.
-- Revisar periódicamente el archivo `lista_origen.m3u` y los commits generados automáticamente.
-- Limitar la frecuencia de ejecución si no es necesaria una actualización cada media hora.
-- No añadir credenciales, tokens ni información privada directamente en el workflow.
-- Considerar restringir la ejecución programada a la rama principal.
-
-## Licencia
-
-Añade aquí la licencia que corresponda a tu repositorio, por ejemplo MIT, Apache-2.0 o GPL-3.0.
+El archivo lista_origen.m3u se generará en la carpeta de trabajo.
+📝 Actualizaciones
+Los cambios en la lista final se guardan automáticamente mediante GitHub Actions.
+Si el contenido procesado no ha cambiado, no se crea ningún commit nuevo.
+Sistema de actualización y limpieza automática de listas M3U mediante GitHub Actions.
