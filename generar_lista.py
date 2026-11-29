@@ -105,7 +105,6 @@ def limpiar_nombres_canales(contenido):
     def limpiar(match):
         nonlocal cambios
 
-        # Separar la información EXTINF del nombre del canal.
         prefijo = match.group(1)
         nombre_original = match.group(2)
 
@@ -125,8 +124,6 @@ def limpiar_nombres_canales(contenido):
 
         return prefijo + nombre
 
-    # El nombre del canal es el texto que aparece después
-    # de la última coma de la línea EXTINF.
     contenido = re.sub(
         r'(?m)^(#EXTINF:[^\r\n]*,)([^\r\n]*)',
         limpiar,
@@ -136,6 +133,32 @@ def limpiar_nombres_canales(contenido):
     print(f"Nombres de canales modificados: {cambios}")
 
     return contenido
+
+
+# ==========================================
+# ELIMINAR LÍNEAS EXTGRP
+# ==========================================
+
+def eliminar_extgrp(contenido):
+    print("Eliminando líneas EXTGRP...")
+
+    lineas_originales = contenido.splitlines(keepends=True)
+
+    lineas_finales = [
+        linea
+        for linea in lineas_originales
+        if not re.match(
+            r'^\s*#?EXTGRP\b',
+            linea,
+            flags=re.IGNORECASE
+        )
+    ]
+
+    eliminadas = len(lineas_originales) - len(lineas_finales)
+
+    print(f"Líneas EXTGRP eliminadas: {eliminadas}")
+
+    return "".join(lineas_finales)
 
 
 # ==========================================
@@ -160,10 +183,16 @@ def main():
     try:
         contenido = descargar_lista()
 
+        # 1. Limpiar nombres de grupos.
         contenido = limpiar_group_title(contenido)
 
+        # 2. Limpiar nombres de canales.
         contenido = limpiar_nombres_canales(contenido)
 
+        # 3. Eliminar líneas EXTGRP.
+        contenido = eliminar_extgrp(contenido)
+
+        # 4. Guardar lista definitiva.
         guardar_lista(contenido)
 
         print("-----------------------------------")
