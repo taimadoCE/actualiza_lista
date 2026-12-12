@@ -21,7 +21,7 @@ jobs:
     steps:
       # Descargar el repositorio de destino
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Instalar Python
       - name: Configurar Python
