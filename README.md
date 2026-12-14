@@ -156,6 +156,10 @@ Archivo `wrangler.jsonc`:
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "actualizador-m3u",
   "main": "src/entry.py",
+
+  "workers_dev": false,
+  "preview_urls": false,
+
   "compatibility_date": "2026-12-08",
   "compatibility_flags": [
     "python_workers"
