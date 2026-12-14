@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "actualizador-m3u",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "vars": {
+    "GITHUB_OWNER": "TU_PROPIETARIO",
+    "GITHUB_REPO": "TU_REPOSITORIO",
+    "GITHUB_BRANCH": "main"
+  }
+}
