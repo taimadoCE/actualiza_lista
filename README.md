@@ -154,7 +154,7 @@ Archivo `wrangler.jsonc`:
 ```jsonc
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "lingering-boat-8e5e",
+  "name": "actualizador-m3u",
   "main": "src/entry.py",
   "compatibility_date": "2026-12-08",
   "compatibility_flags": [
