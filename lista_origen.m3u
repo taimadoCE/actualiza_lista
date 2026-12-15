@@ -281,8 +281,6 @@ http://127.0.0.1:6878/ace/getstream?id=68982ec52a32a711a44625f6e1a835acd9032a74
 http://127.0.0.1:6878/ace/getstream?id=3c1b00267a398093848ded743cfdb547e2232216
 #EXTINF:-1 elcano-nombre-original-v1="TSsgRE9DVU1FTlRBTEVTIE9QLiAy" tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="MOVISTAR PLUS, CINE Y SERIES",M+ DOCUMENTALES
 http://127.0.0.1:6878/ace/getstream?id=6317bdcbe852dce829e5c647cce4da04a7dcb7f5
-#EXTINF:-1 tvg-id="Caza y Pesca HD" tvg-name="Caza y Pesca HD" tvg-logo="https://raw.githubusercontent.com/tnds82/picons/master/CAZA%20Y%20PESCA.png" group-title="MOVISTAR PLUS, CINE Y SERIES",CAZA Y PESCA
-http://127.0.0.1:6878/ace/getstream?id=bf81155a02b00125b1b96d026f9808cc9acee93a
 #EXTINF:-1 tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="MOVISTAR PLUS, CINE Y SERIES",M+ ORIGINALES
 http://127.0.0.1:6878/ace/getstream?id=60a59a6259b6d4cb5b826e1847cd0af0a7ecc1ce
 #EXTINF:-1 elcano-nombre-original-v1="TSsgT1JJR0lOQUxFUyBPUC4gMg==" tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="MOVISTAR PLUS, CINE Y SERIES",M+ ORIGINALES
