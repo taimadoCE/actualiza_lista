@@ -490,13 +490,13 @@ http://127.0.0.1:6878/ace/getstream?id=d10ceef2067159f78633f6ab0b4a64440024ac01
 http://127.0.0.1:6878/ace/getstream?id=7b6993bbb91f490bb57b4a8412015df708b0bd5f
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sky_Sport_Golf_-_Logo_2026.svg/330px-Sky_Sport_Golf_-_Logo_2026.svg.png" tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" group-title="DEPORTES Y DAZN",SKY SPORT GOLF **
 http://127.0.0.1:6878/ace/getstream?id=263eb5021d5dcb362cdbdb55fc15a8d853a737e7
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-id="SkySp.Golf.HD.uk" group-title="DEPORTES Y DAZN",SKY SPORTS GOLF *
+#EXTINF:-1 tvg-logo="https://www.tvlogo.org/united-kingdom/sky-sports-golf-hz-uk.png" elcano-gestion="auto-v1" tvg-id="SkySp.Golf.HD.uk" group-title="DEPORTES Y DAZN",SKY SPORTS GOLF *
 http://127.0.0.1:6878/ace/getstream?id=91ac5e1458096eb598ac278528822ff160a4f520
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SPORT TV3 1080P *" tvg-id="SPORT.TV3.HD.pt" tvg-logo="https://r2.thesportsdb.com/images/media/channel/logo/fjy5d31700902671.png" group-title="DEPORTES Y DAZN",SPORT TV3 1080P *
 http://127.0.0.1:6878/ace/getstream?id=08e6b8b08f87d00c6cbddbc2c866b9b92bf9438b
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SPORT TV3 1080P **" tvg-id="SPORT.TV3.HD.pt" tvg-logo="https://r2.thesportsdb.com/images/media/channel/logo/fjy5d31700902671.png" group-title="DEPORTES Y DAZN",SPORT TV3 1080P **
 http://127.0.0.1:6878/ace/getstream?id=d920146acca18d14b3a31a3e2af286c70e821849
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SPORT TV4 1080P *" tvg-id="SPORT.TV4.HD.pt" tvg-logo="https://r2.thesportsdb.com/images/media/channel/logo/fjy5d31700902671.png" group-title="DEPORTES Y DAZN",SPORT TV4 1080P *
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SPORT TV4 1080P *" tvg-id="SPORT.TV4.HD.pt" tvg-logo="https://www.tvlogo.org/portugal/sport-tv-4-pt.png" group-title="DEPORTES Y DAZN",SPORT TV4 1080P *
 http://127.0.0.1:6878/ace/getstream?id=96fde6546e9efbd385555f997a152341c85dacaa
 # ==========================================
 # CARPETA: 🏀 BALONCESTO Y NBA
